@@ -40,8 +40,9 @@ Built with **Garv Pahwa** and **Anshul Rawat**, deployed on Vercel.
 > An isolated cyber range where a red agent attacks a deliberately vulnerable service and a blue agent detects, patches and proves the fix.
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-sentinal--ai--delta.vercel.app-0A0F1C?style=for-the-badge&logo=vercel&logoColor=8FA0FF)](https://sentinal-ai-delta.vercel.app)
+[![Source](https://img.shields.io/badge/Source-SentinelArena-0A0F1C?style=for-the-badge&logo=github&logoColor=8FA0FF)](https://github.com/VirenayChauhan/sentinalAI)
 
-<img src="https://raw.githubusercontent.com/VirenayChauhan/VirenayChauhan/main/assets/duel.svg" width="440" align="right" alt="Red agent attacking, blue agent patching, one target service" />
+<img src="https://raw.githubusercontent.com/VirenayChauhan/VirenayChauhan/main/assets/sentinelarena.svg" width="100%" alt="SentinelArena — red agent attacking, blue agent patching, one target API" />
 
 **Red** reads the API map, sends a single quote, and follows the leaked SQLite error into a `UNION SELECT` that walks off with the flag. **Blue** is already tailing the access log, fires on two independent signals — a `5xx` plus injection markers — rewrites the string-built query into a parameterized one, runs `pytest`, redeploys, then replays the exact attack to prove containment.
 
