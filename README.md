@@ -2,15 +2,15 @@
 
 <img src="https://raw.githubusercontent.com/VirenayChauhan/VirenayChauhan/main/assets/header.svg" width="100%" alt="Virenay Chauhan — B.Tech CSE, DIT University, Dehradun" />
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&pause=1400&color=8FA0FF&center=true&vCenter=true&width=760&lines=I+build+tools+that+tell+you+why+a+link+is+dangerous.;Python+%C2%B7+Flask+%C2%B7+C+%C2%B7+SQL+%C2%B7+a+little+Java;Currently+building+PhishGuard+at+phisguard-five.vercel.app" alt="typing" />
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=19&pause=1400&color=8FA0FF&center=true&vCenter=true&width=760&lines=I%20break%20systems%20to%20understand%20them%2C%20then%20rebuild%20them%20safer.;Python%20%C2%B7%20Flask%20%C2%B7%20FastAPI%20%C2%B7%20C%20%C2%B7%20SQL%20%C2%B7%20a%20little%20Java;Currently%20building%20PhishGuard%20and%20SentinelArena" alt="typing" />
 
 </div>
 
 ---
 
-I'm a first-year Computer Science student at **DIT University, Dehradun**. Most of what I know comes from breaking things and rebuilding them — right now that means phishing: what makes a link dangerous, what makes an email a scam, and how to *explain* a verdict instead of just printing "suspicious".
+I'm a first-year Computer Science student at **DIT University, Dehradun**. Most of what I know comes from breaking things and then rebuilding them — writing tools that explain *why* something is dangerous instead of just flagging it, and building ranges where agents attack and defend real code.
 
-**Focus areas** — applied security tooling, Flask backends, evidence-first interfaces.
+**Focus areas** — applied security tooling, Python backends (Flask, FastAPI), evidence-first interfaces.
 
 **Currently learning** — C, data structures, a bit of Java.
 
