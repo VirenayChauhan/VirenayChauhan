@@ -36,10 +36,36 @@ Built with **Garv Pahwa** and **Anshul Rawat**, deployed on Vercel.
 
 ---
 
+### SentinelArena — two AI agents fight over one broken API
+> An isolated cyber range where a red agent attacks a deliberately vulnerable service and a blue agent detects, patches and proves the fix.
+
+[![Live demo](https://img.shields.io/badge/Live%20demo-sentinal--ai--delta.vercel.app-0A0F1C?style=for-the-badge&logo=vercel&logoColor=8FA0FF)](https://sentinal-ai-delta.vercel.app)
+[![Source](https://img.shields.io/badge/Source-SentinelArena-0A0F1C?style=for-the-badge&logo=github&logoColor=8FA0FF)](https://github.com/VirenayChauhan/sentinalAI)
+
+<img src="https://raw.githubusercontent.com/VirenayChauhan/VirenayChauhan/main/assets/sentinelarena.svg" width="100%" alt="SentinelArena — red agent attacking, blue agent patching, one target API" />
+
+**Red** reads the API map, sends a single quote, and follows the leaked SQLite error into a `UNION SELECT` that walks off with the flag. **Blue** is already tailing the access log, fires on two independent signals — a `5xx` plus injection markers — rewrites the string-built query into a parameterized one, runs `pytest`, redeploys, then replays the exact attack to prove containment.
+
+- **Nothing is scripted downstream of the flaw** — the injection, the source patch, the test run, the restart and the clean replay all actually happen
+- **Honest scoring** — a match records breach time *and* remediation time, and Blue only wins if the replay comes back clean
+- **Live or rehearsed** — Groq-backed tool-calling agents when a key is present, deterministic traces when it isn't, so CI and demos always finish
+- **Local-first isolation** — Docker Engine API or plain subprocesses; the target binds to localhost and never touches anything outside the range
+
+Built with **FastAPI**, **Next.js**, **SQLite**, **pytest** and **Groq** `openai/gpt-oss-120b`.
+
+```bash
+SANDBOX_MODE=local LLM_MODE=scripted .venv/bin/python scripts/smoke_sim.py
+# breach @ 3.7s · remediated @ 7.4s · winner: blue
+```
+
+---
+
 ## Toolbox
 
 ![Python](https://img.shields.io/badge/Python-0A0F1C?style=flat-square&logo=python&logoColor=8FA0FF)
 ![Flask](https://img.shields.io/badge/Flask-0A0F1C?style=flat-square&logo=flask&logoColor=8FA0FF)
+![FastAPI](https://img.shields.io/badge/FastAPI-0A0F1C?style=flat-square&logo=fastapi&logoColor=8FA0FF)
+![Next.js](https://img.shields.io/badge/Next.js-0A0F1C?style=flat-square&logo=nextdotjs&logoColor=8FA0FF)
 ![C](https://img.shields.io/badge/C-0A0F1C?style=flat-square&logo=c&logoColor=8FA0FF)
 ![SQLite](https://img.shields.io/badge/SQLite-0A0F1C?style=flat-square&logo=sqlite&logoColor=8FA0FF)
 ![HTML5](https://img.shields.io/badge/HTML5-0A0F1C?style=flat-square&logo=html5&logoColor=8FA0FF)
