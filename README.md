@@ -79,6 +79,25 @@ Built with **Next.js 15**, **React 19**, **TypeScript**, **Postgres (Neon)**, **
 
 ---
 
+### Orbital Tracker — a live 3D satellite globe
+> Ten thousand satellites, propagated with real SGP4, rendered at 60 fps without touching the main thread.
+
+[![Live demo](https://img.shields.io/badge/Live%20demo-orbital--tracker--ochre.vercel.app-0A0F1C?style=for-the-badge&logo=vercel&logoColor=8FA0FF)](https://orbital-tracker-ochre.vercel.app)
+[![Source](https://img.shields.io/badge/Source-Orbital%20Tracker-0A0F1C?style=for-the-badge&logo=github&logoColor=8FA0FF)](https://github.com/VirenayChauhan/orbital-tracker)
+
+<img src="https://raw.githubusercontent.com/VirenayChauhan/VirenayChauhan/main/assets/orbital-tracker.svg" width="100%" alt="Orbital Tracker — a wireframe Earth ringed by orbit tracks beside a mission control telemetry card" />
+
+A `globe.gl` scene fed by a dedicated Web Worker. Positions cross the thread boundary as flat `Float32Array` buffers whose ownership is *transferred*, never cloned, in a ping-pong pair — so the worker fills one while the renderer reads the other. React never re-renders on satellite motion.
+
+- **The hot path got measured, then halved** — computing the Julian date once per tick and using an allocation-free geodetic solver took a 10k-object propagation tick from ~27.9 ms to ~14.2 ms, verified against `satellite.js` at nine epochs from −7 to +7 days with zero delta
+- **Particles written directly** — updating `BufferAttribute`s imperatively replaced re-digesting `particlesData` every frame, dropping the upload to ~0.6 ms and removing thousands of temporary objects per frame
+- **It works offline** — a procedural Earth with no texture CDN, an IndexedDB TTL cache, and a bundled 125-object fallback catalog that keeps layers, search and predictions alive when CelesTrak can't be reached
+- **Orbits drawn honestly** — LEO gets an Earth-fixed trajectory, MEO/GEO a fixed-GMST inertial one, because a GEO Earth-fixed track would sit still and look broken
+
+Built with **Next.js**, **TypeScript**, **three.js**, **globe.gl**, **satellite.js** and **Tailwind CSS**.
+
+---
+
 ## Toolbox
 
 ![Python](https://img.shields.io/badge/Python-0A0F1C?style=flat-square&logo=python&logoColor=8FA0FF)
