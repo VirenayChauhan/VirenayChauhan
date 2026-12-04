@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-labelledby="t d">
+  <title id="t">Orbital Tracker — a live 3D satellite globe</title>
+  <desc id="d">Dark panel with a wireframe Earth ringed by orbit tracks and satellite points, beside a mission-control telemetry card showing frame rate, SGP4 propagation time and LEO/MEO/GEO layer counts.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070B14"/>
+      <stop offset="0.55" stop-color="#0A1120"/>
+      <stop offset="1" stop-color="#0D1526"/>
+    </linearGradient>
+    <radialGradient id="earthG" cx="0.38" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#14273F"/>
+      <stop offset="0.65" stop-color="#0A1626"/>
+      <stop offset="1" stop-color="#060C16"/>
+    </radialGradient>
+    <radialGradient id="atmoG" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.62" stop-color="#4FD1C5" stop-opacity="0"/>
+      <stop offset="0.86" stop-color="#8FA0FF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#8FA0FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#A78BFA" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8FA0FF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#8FA0FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8FA0FF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#8FA0FF" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#4FD1C5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="trajG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A78BFA" stop-opacity="0.05"/>
+      <stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#4FD1C5" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="glow" x="-90%" y="-90%" width="280%" height="280%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+    <clipPath id="card">
+      <rect x="1" y="1" width="1278" height="338" rx="22"/>
+    </clipPath>
+    <clipPath id="earthClip">
+      <circle cx="278" cy="222" r="82"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect x="1" y="1" width="1278" height="338" rx="22" fill="url(#bg)"/>
+
+    <ellipse cx="250" cy="210" rx="300" ry="220" fill="url(#coreHalo)"/>
+    <ellipse cx="470" cy="150" rx="260" ry="180" fill="url(#violetHalo)"/>
+
+    <g stroke="#8FA0FF" stroke-opacity="0.035" stroke-width="1">
+      <path d="M0 60 H1280 M0 140 H1280 M0 220 H1280 M0 300 H1280"/>
+      <path d="M160 0 V340 M400 0 V340 M640 0 V340 M880 0 V340 M1120 0 V340"/>
+    </g>
+
+    <!-- title -->
+    <text x="64" y="66" fill="#E2E8F5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="0.2">Orbital Tracker</text>
+    <text x="66" y="92" fill="#7C8AA5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing="0.4">live satellite globe · SGP4 off the main thread · no jank at 10,000 objects</text>
+
+    <rect x="64" y="112" width="1152" height="1" fill="url(#rule)" opacity="0.45"/>
+
+    <!-- ================= GLOBE ================= -->
+    <g>
+      <circle cx="278" cy="222" r="90" fill="url(#atmoG)"/>
+      <circle cx="278" cy="222" r="80" fill="url(#earthG)" stroke="#2A4462" stroke-width="1.3"/>
+
+      <!-- graticule -->
+      <g clip-path="url(#earthClip)" fill="none" stroke="#2E5A7E" stroke-opacity="0.45" stroke-width="0.9">
+        <ellipse cx="268" cy="222" rx="26" ry="78"/>
+        <ellipse cx="268" cy="222" rx="52" ry="78"/>
+        <ellipse cx="268" cy="222" rx="78" ry="78"/>
+        <path d="M190 222 H346"/>
+        <path d="M190 196 H346"/>
+        <path d="M190 248 H346"/>
+        <path d="M190 172 H346"/>
+        <path d="M190 272 H346"/>
+        <!-- abstract landmass bands -->
+        <g fill="#1B4A55" fill-opacity="0.55" stroke="none">
+          <path d="M228 168 q18 -6 30 4 q10 8 2 16 q-12 10 -26 4 q-12 -6 -6 -24 Z"/>
+          <path d="M246 208 q22 -4 30 10 q6 12 -6 18 q-18 8 -28 -4 q-8 -12 4 -24 Z"/>
+          <path d="M300 196 q16 -2 18 10 q2 12 -12 14 q-14 2 -14 -10 q0 -12 8 -14 Z"/>
+          <path d="M214 250 q20 -4 24 8 q4 10 -10 12 q-16 2 -18 -8 Z"/>
+        </g>
+        <g fill="#4FD1C5" fill-opacity="0.45" stroke="none">
+          <circle cx="240" cy="180" r="1.1"/><circle cx="258" cy="196" r="0.9"/>
+          <circle cx="300" cy="205" r="1"/><circle cx="226" cy="258" r="0.9"/>
+          <circle cx="286" cy="244" r="1"/><circle cx="312" cy="230" r="0.8"/>
+        </g>
+        <path d="M210 178 q16 14 4 30 q-10 12 -14 0 q-6 -20 10 -30 Z" fill="#1B4A55" fill-opacity="0.4" stroke="none"/>
+      </g>
+
+      <!-- orbit tracks -->
+      <g fill="none" transform="rotate(-16 278 222)">
+        <ellipse cx="278" cy="222" rx="116" ry="40" stroke="#8FA0FF" stroke-opacity="0.32" stroke-width="1.1"/>
+        <ellipse cx="278" cy="222" rx="130" ry="58" stroke="#8FA0FF" stroke-opacity="0.22" stroke-width="1" transform="rotate(32 278 222)"/>
+        <ellipse cx="278" cy="222" rx="124" ry="74" stroke="#4FD1C5" stroke-opacity="0.17" stroke-width="1" transform="rotate(-54 278 222)"/>
+        <ellipse cx="278" cy="222" rx="104" ry="32" stroke="#A78BFA" stroke-opacity="0.24" stroke-width="1" transform="rotate(70 278 222)"/>
+      </g>
+
+      <!-- satellite points on tracks -->
+      <g>
+        <circle cx="186" cy="226" r="2.2" fill="#8FA0FF"><animate attributeName="opacity" values="1;0.35;1" dur="3.1s" repeatCount="indefinite"/></circle>
+        <circle cx="360" cy="192" r="2" fill="#4FD1C5"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="300" cy="140" r="1.8" fill="#8FA0FF"><animate attributeName="opacity" values="1;0.4;1" dur="3.6s" repeatCount="indefinite"/></circle>
+        <circle cx="240" cy="302" r="1.8" fill="#4FD1C5"><animate attributeName="opacity" values="0.5;1;0.5" dur="3.3s" repeatCount="indefinite"/></circle>
+        <circle cx="384" cy="252" r="1.6" fill="#8FA0FF" opacity="0.8"/>
+        <circle cx="146" cy="186" r="1.6" fill="#4FD1C5" opacity="0.7"/>
+        <circle cx="322" cy="300" r="1.6" fill="#8FA0FF" opacity="0.65"/>
+      </g>
+
+      <!-- selected satellite: trajectory + reticle -->
+      <g>
+        <path d="M196 186 q62 -52 118 -26" fill="none" stroke="url(#trajG)" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="320" cy="152" r="9" fill="none" stroke="#A78BFA" stroke-opacity="0.5" stroke-width="1">
+          <animate attributeName="r" values="7;13;7" dur="2.6s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values="0.6;0.05;0.6" dur="2.6s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="320" cy="152" r="3.6" fill="#A78BFA" filter="url(#glow)"/>
+        <circle cx="320" cy="152" r="2.4" fill="#E6DCFF"/>
+        <text x="336" y="146" fill="#B79EF7" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" letter-spacing="0.4">ISS (ZARYA)</text>
+        <text x="336" y="158" fill="#6C5C8E" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" letter-spacing="0.3">418 km · 92.9 min</text>
+      </g>
+    </g>
+
+    <!-- ================= WORKER LINK ================= -->
+    <g>
+      <path d="M436 222 H500" stroke="#202B44" stroke-width="2" stroke-linecap="round"/>
+      <circle r="3" fill="#8FA0FF">
+        <animateMotion dur="2.4s" repeatCount="indefinite" path="M436 222 H500"/>
+      </circle>
+      <rect x="500" y="196" width="112" height="52" rx="10" fill="#0B1220" stroke="#33405E" stroke-width="1.3"/>
+      <text x="556" y="216" text-anchor="middle" fill="#C9D3E6" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.8" letter-spacing="0.9">WEB WORKER</text>
+      <text x="556" y="232" text-anchor="middle" fill="#5C6A87" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.6" letter-spacing="0.2">transfer, not clone</text>
+      <path d="M612 222 H676" stroke="#202B44" stroke-width="2" stroke-linecap="round"/>
+      <circle r="3" fill="#4FD1C5">
+        <animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M612 222 H676"/>
+      </circle>
+      <text x="556" y="266" text-anchor="middle" fill="#3E4A63" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.6" letter-spacing="0.6">ping-pong Float32Array</text>
+    </g>
+
+    <!-- ================= MISSION CONTROL ================= -->
+    <g>
+      <rect x="692" y="146" width="524" height="154" rx="11" fill="#080D18" stroke="#1A2336" stroke-width="1"/>
+      <text x="710" y="168" fill="#55627E" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" letter-spacing="1.3">MISSION CONTROL · TELEMETRY</text>
+
+      <!-- FPS + SGP4 -->
+      <g>
+        <text x="710" y="194" fill="#6E7C99" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" letter-spacing="0.2">fps</text>
+        <text x="742" y="194" fill="#4FD1C5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.2">60</text>
+        <rect x="768" y="187" width="150" height="5" rx="2.5" fill="#12203A"/>
+        <rect x="768" y="187" width="144" height="5" rx="2.5" fill="#4FD1C5" opacity="0.75"/>
+        <path d="M768 205 q9 -6 18 0 q9 6 18 0 q9 -6 18 0 q9 6 18 0 q9 -6 18 0 q9 6 18 0 q9 -6 18 0 q9 6 18 0" fill="none" stroke="#2C6B74" stroke-width="1.1" opacity="0.8"/>
+
+        <text x="948" y="192" fill="#6E7C99" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" letter-spacing="0.2">sgp4 tick</text>
+        <text x="948" y="203" fill="#3E4A63" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.2" letter-spacing="0.2">10,000 objects</text>
+        <text x="1198" y="196" text-anchor="end" fill="#8FA0FF" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" letter-spacing="0.2">14.2 ms</text>
+      </g>
+
+      <!-- layer rows -->
+      <g>
+        <text x="710" y="226" fill="#55627E" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.6" letter-spacing="1.1">ORBITAL LAYERS</text>
+
+        <!-- LEO -->
+        <text x="710" y="245" fill="#8FA0FF" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" letter-spacing="0.6">LEO</text>
+        <rect x="742" y="239" width="120" height="5" rx="2.5" fill="#111C30"/>
+        <rect x="742" y="239" width="38" height="5" rx="2.5" fill="#8FA0FF" opacity="0.65"/>
+        <text x="874" y="245" fill="#5C6A87" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" letter-spacing="0.2">40 · 32.0%</text>
+
+        <!-- MEO -->
+        <text x="960" y="245" fill="#4FD1C5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" letter-spacing="0.6">MEO</text>
+        <rect x="992" y="239" width="86" height="5" rx="2.5" fill="#111C30"/>
+        <rect x="992" y="239" width="26" height="5" rx="2.5" fill="#4FD1C5" opacity="0.6"/>
+        <text x="1086" y="245" fill="#5C6A87" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" letter-spacing="0.2">38 · 30.4%</text>
+
+        <!-- GEO -->
+        <text x="710" y="266" fill="#A78BFA" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.6" letter-spacing="0.6">GEO</text>
+        <rect x="742" y="260" width="120" height="5" rx="2.5" fill="#111C30"/>
+        <rect x="742" y="260" width="45" height="5" rx="2.5" fill="#A78BFA" opacity="0.6"/>
+        <text x="874" y="266" fill="#5C6A87" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" letter-spacing="0.2">47 · 37.6%</text>
+
+        <!-- tracked chip -->
+        <rect x="1064" y="256" width="146" height="22" rx="6" fill="#0B1520" stroke="#1D3A44" stroke-width="1"/>
+        <text x="1137" y="271" text-anchor="middle" fill="#3E8C80" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" letter-spacing="0.9">125 / 125 tracked</text>
+      </g>
+    </g>
+
+    <text x="640" y="322" text-anchor="middle" fill="#4B5773" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="2">SGP4 · WEB WORKER · TRANSFERRED BUFFERS · PROCEDURAL EARTH</text>
+
+    <rect x="1" y="1" width="1278" height="338" rx="22" fill="none" stroke="#1E2740" stroke-width="1"/>
+  </g>
+</svg>
