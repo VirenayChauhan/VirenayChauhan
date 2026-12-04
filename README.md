@@ -60,14 +60,36 @@ SANDBOX_MODE=local LLM_MODE=scripted .venv/bin/python scripts/smoke_sim.py
 
 ---
 
+### Watched — the screen that guards itself
+> A privacy filter as software, not plastic. Your webcam counts faces, never identities — and the moment a second one leans in, the document blurs.
+
+[![Live demo](https://img.shields.io/badge/Live%20demo-watched--zeta.vercel.app-0A0F1C?style=for-the-badge&logo=vercel&logoColor=8FA0FF)](https://watched-zeta.vercel.app)
+[![Source](https://img.shields.io/badge/Source-Watched-0A0F1C?style=for-the-badge&logo=github&logoColor=8FA0FF)](https://github.com/VirenayChauhan/watched)
+
+<img src="https://raw.githubusercontent.com/VirenayChauhan/VirenayChauhan/main/assets/watched.svg" width="100%" alt="Watched — a guarded document blurring as a second face enters the webcam frame, with latency and audit trail" />
+
+A Next.js app where the protected surface is a real document. Face detection runs on-device through a self-hosted MediaPipe BlazeFace model; the shield flips a `data-shield` attribute on `<html>` and the blur is pure CSS, deliberately outside React so a re-render can't delay it.
+
+- **It measures the room, not the person** — counts and transitions only; the telemetry schema has no field that can hold pixels and rejects unknown keys with a `422`
+- **A second screen** — open the session code on your phone for a live face count, sparkline, remote kill switch, and a post-session report with JSON/CSV export
+- **Hysteresis, not strobing** — the shield engages on the first frame over the threshold and releases only after the room has been calm, so a turning head doesn't flicker the screen
+- **Honest about limits** — phone cameras and screenshots still see the screen. It's a speed bump with a receipt, not a vault
+
+Built with **Next.js 15**, **React 19**, **TypeScript**, **Postgres (Neon)**, **zod** and **MediaPipe**, with an optional **Electron** desktop build.
+
+---
+
 ## Toolbox
 
 ![Python](https://img.shields.io/badge/Python-0A0F1C?style=flat-square&logo=python&logoColor=8FA0FF)
 ![Flask](https://img.shields.io/badge/Flask-0A0F1C?style=flat-square&logo=flask&logoColor=8FA0FF)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0A0F1C?style=flat-square&logo=fastapi&logoColor=8FA0FF)
 ![Next.js](https://img.shields.io/badge/Next.js-0A0F1C?style=flat-square&logo=nextdotjs&logoColor=8FA0FF)
+![React](https://img.shields.io/badge/React-0A0F1C?style=flat-square&logo=react&logoColor=8FA0FF)
+![TypeScript](https://img.shields.io/badge/TypeScript-0A0F1C?style=flat-square&logo=typescript&logoColor=8FA0FF)
 ![C](https://img.shields.io/badge/C-0A0F1C?style=flat-square&logo=c&logoColor=8FA0FF)
 ![SQLite](https://img.shields.io/badge/SQLite-0A0F1C?style=flat-square&logo=sqlite&logoColor=8FA0FF)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-0A0F1C?style=flat-square&logo=postgresql&logoColor=8FA0FF)
 ![HTML5](https://img.shields.io/badge/HTML5-0A0F1C?style=flat-square&logo=html5&logoColor=8FA0FF)
 ![CSS3](https://img.shields.io/badge/CSS3-0A0F1C?style=flat-square&logo=css3&logoColor=8FA0FF)
 ![Java](https://img.shields.io/badge/Java-0A0F1C?style=flat-square&logo=openjdk&logoColor=8FA0FF)
