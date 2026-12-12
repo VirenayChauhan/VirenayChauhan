@@ -18,7 +18,7 @@ I'm a first-year Computer Science student at **DIT University, Dehradun**. Most 
 
 ---
 
-## What I'm building
+## Recent Projects:
 
 ### PhishGuard — phishing link & email checker
 > Evidence-first verdicts and India-specific scam detection — a checker that shows its work.
