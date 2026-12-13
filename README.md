@@ -98,6 +98,27 @@ Built with **Next.js**, **TypeScript**, **three.js**, **globe.gl**, **satellite.
 
 ---
 
+### secret-guard — the secret never reaches the commit
+
+> A pre-commit scanner that reads only what you staged, catches the key, and kills the commit before git writes it into history.
+
+[![PyPI](https://img.shields.io/badge/PyPI-py--secret--guard-0A0F1C?style=for-the-badge&logo=pypi&logoColor=8FA0FF)](https://pypi.org/project/py-secret-guard/)
+[![Source](https://img.shields.io/badge/Source-secret--guard-0A0F1C?style=for-the-badge&logo=github&logoColor=8FA0FF)](https://github.com/VirenayChauhan/project-2)
+
+<img src="https://raw.githubusercontent.com/VirenayChauhan/VirenayChauhan/main/assets/secret-guard.svg" width="100%" alt="secret-guard — a staged AWS key caught by the pre-commit hook, verdict: commit blocked" />
+
+Git is append-only. Once a secret lands in a commit, `rm`-ing it in the next one leaves it in `.git/objects` forever — so the only cheap moment to catch it is *before* the commit exists. `secret-guard` hangs off the pre-commit hook, scans staged additions, and returns a non-zero exit that aborts the commit.
+
+- **It reads the staged content, not the working tree** — the diff being committed is what gets scanned, including deletion-only changes and forbidden filenames that produce no added lines at all
+- **Two engines, ranked by confidence** — ~20 provider regex rules (AWS, GitHub, Stripe, OpenAI, Slack, JWTs, private keys, DB URIs, and more) plus Shannon-entropy detection that only fires when the line carries suspicious context, so UUIDs and git SHAs stay quiet
+- **Secrets are never printed in full** — every format masks the value (`AKIA************MPLE`, a DB password, an Azure `AccountKey`), because a scanner that echoes the key into CI logs has just leaked it somewhere new
+- **Fewer false positives on purpose** — `--ignore-comments` is string- and span-aware (a real key before a trailing comment still fires, `"https://…"` is not a comment), and a baseline file quiets known legacy findings without hiding new ones
+- **Edit history is scannable too** — `scan-history` walks past commits and points at `git filter-repo`, for the secrets that got in before the hook existed
+
+Ships as an interactive Command Matrix, a pre-commit-framework hook, and a SARIF path into GitHub Code Scanning. Published to PyPI as `py-secret-guard`, MIT licensed, Python 3.11+.
+
+---
+
 ## Toolbox
 
 ![Python](https://img.shields.io/badge/Python-0A0F1C?style=flat-square&logo=python&logoColor=8FA0FF)
